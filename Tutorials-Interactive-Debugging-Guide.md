@@ -2,13 +2,32 @@
 
 Learn how to debug AI agents interactively - pause execution, inspect variables, ask AI for help, and modify behavior in real-time. This is like using a debugger for traditional code, but designed specifically for AI agents.
 
+## Feature Status (v0.3.2 - Updated Oct 20, 2025)
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Enable interactive debugging | ✅ Available | Call `agent.auto_debug()` |
+| Set breakpoints with `@xray` | ✅ Available | Mark tools for pausing |
+| Navigate debug menu | ✅ Available | Arrow keys or shortcuts |
+| Edit variables (Python REPL) | ✅ Available | Full Python shell access |
+| Continue execution | ✅ Available | Press `c` or Enter |
+| **Ask AI for help** | 🚧 Nov 2 | Context-aware assistance |
+| **View execution trace** | 🚧 Nov 2 | Full history visualization |
+| **Toggle step mode** | 🚧 Nov 2 | Pause at every tool |
+
+**Current version:** v0.3.2 | **Next release:** v0.4.0 (targeting Nov 2, 2025)
+
 ## What You'll Learn
 
+### Available Now (v0.3.2) ✅
 - How to enable interactive debugging with `auto_debug()`
 - How to set breakpoints using the `@xray` decorator
 - How to navigate the debug menu with arrow keys
-- How to ask AI for debugging help
 - How to edit variables with Python REPL
+
+### Coming by Nov 2, 2025 🚧
+- How to ask AI for debugging help
+- How to view execution trace
 - How to use step mode to pause at every tool call
 
 **Time**: 10 minutes
@@ -79,24 +98,23 @@ Context:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 What do you want to do?
-  → Continue execution       [Enter or c]
-    Ask AI for help          [a]
-    Edit variables (Python)  [e]
-    View execution trace     [v]
-    Toggle step mode         [s]
-    Stop debugging           [q]
+  → Continue execution 🚀       [c or Enter]
+    Edit values 🔍             [e]
+    Quit debugging 🚫          [q]
 
-💡 Use ↑↓ arrows and Enter, or shortcuts
+💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 >
 ```
 
 **Press `c` or Enter** to continue execution!
 
+**Note:** In v0.3.2, the menu has 3 options. Additional options (AI help, view trace, step mode) are coming by Nov 2, 2025.
+
 ## Debug Menu Options
 
-### Option 1: Continue Execution (Default)
+### Option 1: Continue Execution (Default) ✅
 
-**Shortcut**: `c` or `Enter`
+**Available in v0.3.2** | **Shortcut**: `c` or `Enter`
 
 ```
 > c
@@ -110,9 +128,9 @@ Resuming execution...
 
 **When to use**: You've inspected what you need, let the agent continue.
 
-### Option 2: Ask AI for Help
+### Option 2: Ask AI for Help 🚧
 
-**Shortcut**: `a`
+**Coming by Nov 2, 2025** | **Shortcut**: `a`
 
 ```
 > a
@@ -148,9 +166,9 @@ ai> /menu
 - You want suggestions for fixing issues
 - You need help understanding the agent's state
 
-### Option 3: Edit Variables (Python REPL)
+### Option 3: Edit Variables (Python REPL) ✅
 
-**Shortcut**: `e`
+**Available in v0.3.2** | **Shortcut**: `e`
 
 ```
 > e
@@ -193,9 +211,9 @@ Resuming with your changes...
 - Test different scenarios ("what if?")
 - Explore the execution state
 
-### Option 4: View Execution Trace
+### Option 4: View Execution Trace 🚧
 
-**Shortcut**: `v`
+**Coming by Nov 2, 2025** | **Shortcut**: `v`
 
 ```
 > v
@@ -225,9 +243,9 @@ Press Enter to return to menu
 - Understand the sequence of tool calls
 - Debug multi-step workflows
 
-### Option 5: Toggle Step Mode
+### Option 5: Toggle Step Mode 🚧
 
-**Shortcut**: `s`
+**Coming by Nov 2, 2025** | **Shortcut**: `s`
 
 ```
 > s
@@ -261,9 +279,9 @@ What do you want to do?
 - Find exactly where something goes wrong
 - Understand the complete execution path
 
-### Option 6: Stop Debugging
+### Option 6: Stop Debugging ✅
 
-**Shortcut**: `q`
+**Available in v0.3.2** | **Shortcut**: `q`
 
 ```
 > q
@@ -369,9 +387,9 @@ Resuming...
 
 **Success!** We caught and fixed the typo during debugging.
 
-## Advanced: Step Mode for Complex Workflows
+## Advanced: Step Mode for Complex Workflows 🚧
 
-When you have many tool calls, use step mode:
+**Coming by Nov 2, 2025** - When you have many tool calls, you'll be able to use step mode:
 
 ```python
 @xray
@@ -493,12 +511,18 @@ More help: [Debug Agent Errors Guide](How-To-Debug-Agent-Errors)
 
 ## Summary
 
-Interactive debugging with `auto_debug()` gives you:
+**Interactive debugging with `auto_debug()` (v0.3.2):**
+
+**Available now ✅**
 - **Visibility** - See what the agent is doing
 - **Control** - Pause and inspect at breakpoints
-- **AI Assistance** - Get debugging help from AI
-- **Modification** - Change behavior without restarting
+- **Modification** - Change behavior with Python REPL
 - **Exploration** - Test "what if" scenarios
+
+**Coming by Nov 2, 2025 🚧**
+- **AI Assistance** - Get debugging help from AI
+- **Trace View** - See full execution history
+- **Step Mode** - Pause at every tool call
 
 Just add `@xray` to tools and call `agent.auto_debug()` - that's it!
 

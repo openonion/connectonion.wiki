@@ -4,6 +4,22 @@
 
 **Keywords:** debug ai agent python, interactive debugging python, llm debugging tools, python agent debugger, ai tool execution debug, breakpoint debugging ai
 
+## Feature Status (v0.3.2 - Updated Oct 20, 2025)
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Continue execution | ✅ Available | Press `c` or Enter |
+| Edit variables (Python REPL) | ✅ Available | Press `e` for full Python shell |
+| Stop debugging | ✅ Available | Press `q` to exit |
+| Source code display | ✅ Available | Shows actual function with line numbers |
+| Next action preview | ✅ Available | See what LLM plans next |
+| **Ask AI for help** | 🚧 Nov 2 | Context-aware debugging assistance |
+| **View execution trace** | 🚧 Nov 2 | Full timeline visualization |
+| **Toggle step mode** | 🚧 Nov 2 | Pause at every tool |
+| **Universal commands** | 🚧 Nov 2 | `/menu`, `/continue`, `?` |
+
+**Current version:** v0.3.2 | **Next release:** v0.4.0 (targeting Nov 2, 2025)
+
 ## Quick Reference
 
 ### Enable Debugging
@@ -31,24 +47,24 @@ When execution pauses, the debugger shows:
 - **Progress:** Current iteration (e.g., "Iteration 2/10")
 - **Previous Tools:** What the agent did before this
 
-### Debug Menu Commands
+### Debug Menu Commands (v0.3.2)
 
 When paused at a breakpoint, use **arrow keys** to navigate and **Enter** to select:
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Continue execution | `c` or `Enter` | Resume agent execution |
-| Ask AI for help | `a` | Get debugging assistance from AI |
-| Edit variables (Python) | `e` | Open Python REPL to modify state |
-| View execution trace | `v` | See full execution history |
-| Toggle step mode | `s` | Pause at every tool call |
-| Stop debugging | `q` | Exit debug session |
+| Command | Shortcut | Status | Description |
+|---------|----------|--------|-------------|
+| Continue execution | `c` or `Enter` | ✅ Available | Resume agent execution |
+| Edit variables (Python) | `e` | ✅ Available | Open Python REPL to modify state |
+| Stop debugging | `q` | ✅ Available | Exit debug session |
+| **Ask AI for help** | `a` | 🚧 Nov 2 | Get debugging assistance from AI |
+| **View execution trace** | `v` | 🚧 Nov 2 | See full execution history |
+| **Toggle step mode** | `s` | 🚧 Nov 2 | Pause at every tool call |
 
-**Navigation:** Use ↑/↓ arrow keys to select, then press Enter. Or type the shortcut letter directly.
+**Navigation:** Use ↑/↓ arrow keys to select, then press Enter. Or type the shortcut letter (`c`, `e`, `q`) directly for available features.
 
-### Universal Commands
+### Universal Commands 🚧
 
-Work from anywhere in debug mode:
+**Coming by Nov 2, 2025** - These commands will work from anywhere in debug mode:
 
 | Command | Description |
 |---------|-------------|
@@ -118,13 +134,12 @@ Previous Tools: [none]
 ┌─────────────────────────────────────────┐
 │ What would you like to do?              │
 ├─────────────────────────────────────────┤
-│ ▸ Continue execution                    │  ← Use arrow keys
-│   Ask AI for help                       │
-│   Edit variables (Python REPL)          │
-│   View execution trace                  │
-│   Toggle step mode                      │
-│   Stop debugging                        │
+│ ▸ Continue execution 🚀                 │  ← Use arrow keys or type 'c'
+│   Edit values 🔍                        │  ← Type 'e'
+│   Quit debugging 🚫                     │  ← Type 'q'
 └─────────────────────────────────────────┘
+
+💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 
 > c  ← Type 'c' or press Enter
 
@@ -164,23 +179,25 @@ agent.input("Your task")
 # See tool calls and results, then continue
 ```
 
-### Workflow 2: Debug a Problem
+### Workflow 2: Debug a Problem 🚧
 
 **Use case:** Something's wrong, need to investigate
+
+**Coming by Nov 2** - This workflow will use AI help mode:
 
 ```python
 agent.auto_debug()
 agent.input("Task that's failing")
 
 # At breakpoint:
-> a  # Ask AI for help
+> a  # Ask AI for help (Coming Nov 2)
 
 ai> Why did this tool get called with the wrong parameter?
 AI: [Explains the issue and suggests fixes]
 
 ai> /menu
 
-> e  # Fix the parameter in Python mode
+> e  # Fix the parameter in Python mode (Available now ✅)
 
 >>> parameter = "correct_value"
 >>> /continue
@@ -204,18 +221,20 @@ agent.input("Your task")
 # Agent continues with your modified result
 ```
 
-### Workflow 4: Step Through Everything
+### Workflow 4: Step Through Everything 🚧
 
 **Use case:** Debug complex multi-step workflow
+
+**Coming by Nov 2** - This workflow will use step mode:
 
 ```python
 agent.auto_debug()
 agent.input("Complex multi-step task")
 
 # At first breakpoint:
-> s  # Enable step mode
+> s  # Enable step mode (Coming Nov 2)
 
-# Now agent pauses at EVERY tool call
+# Will pause at EVERY tool call
 # Step through each one with 'c'
 ```
 
@@ -271,7 +290,9 @@ Preview temporarily unavailable (network issue, etc.). Not critical - just conti
 - Discover when tools should be combined vs. separate
 - Identify opportunities to improve system prompts
 
-## AI Help Mode Examples
+## AI Help Mode Examples 🚧
+
+**Coming by Nov 2, 2025** - These examples show how AI help mode will work:
 
 ### Ask Why Something Happened
 
@@ -420,7 +441,9 @@ def problematic_tool():
     pass
 ```
 
-## Step Mode Use Cases
+## Step Mode Use Cases 🚧
+
+**Coming by Nov 2, 2025** - These use cases show when step mode will be useful:
 
 ### When to Use Step Mode
 
@@ -498,7 +521,9 @@ def my_tool():
 >>> result  # This is what you modify
 ```
 
-### Issue: AI Help Not Useful
+### Issue: AI Help Not Useful 🚧
+
+**Coming by Nov 2** - AI help mode troubleshooting tips:
 
 **Problem:** AI gives generic responses
 
@@ -562,13 +587,15 @@ def critical_operation():
 ### Tip 1: Use Shortcuts
 
 ```
-# Instead of arrow keys + Enter:
-> c  # Continue
-> a  # AI help
-> e  # Python edit
-> v  # View trace
-> s  # Step mode
-> q  # Quit
+# Available now (v0.3.2):
+> c  # Continue ✅
+> e  # Python edit ✅
+> q  # Quit ✅
+
+# Coming by Nov 2:
+> a  # AI help 🚧
+> v  # View trace 🚧
+> s  # Step mode 🚧
 ```
 
 ### Tip 2: Combine with Print Debugging
@@ -612,16 +639,22 @@ def my_tool(param):
 
 ## Summary
 
-**Remember:**
-- Add `@xray` to tools you want to debug
-- Call `agent.auto_debug()` to enable
-- Press `c` or Enter to continue (most common)
-- Use `a` for AI help when confused
-- Use `e` to modify variables and test scenarios
-- Use `s` for step-by-step debugging
-- Use `q` to exit when done
+**Available now (v0.3.2):**
+- ✅ Add `@xray` to tools you want to debug
+- ✅ Call `agent.auto_debug()` to enable
+- ✅ Press `c` or Enter to continue (most common)
+- ✅ Use `e` to modify variables and test scenarios
+- ✅ Use `q` to exit when done
+- ✅ View next LLM action preview
+- ✅ See source code with line numbers
 
-**Most important:** You don't need to learn everything - just start with `c` to continue, and discover other features as needed!
+**Coming by Nov 2, 2025:**
+- 🚧 Use `a` for AI help when confused
+- 🚧 Use `v` to view execution trace
+- 🚧 Use `s` for step-by-step debugging
+- 🚧 Universal commands (`/menu`, `/continue`, `?`)
+
+**Most important:** You don't need to learn everything - just start with `c` to continue, and use `e` to edit variables when needed!
 
 ---
 
