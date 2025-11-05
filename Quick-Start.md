@@ -2,6 +2,8 @@
 
 Learn how to create a Python AI agent with ConnectOnion in under 2 minutes. This tutorial will guide you through installation and running your first AI-powered agent.
 
+> **💡 Need help?** Run `co` or `co --help` anytime to see available commands. See the [CLI Reference](CLI-Reference) for complete documentation.
+
 ## What You'll Build
 
 A ready-to-run AI agent with example tools. By the end, you'll understand:

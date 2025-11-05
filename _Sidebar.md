@@ -21,10 +21,11 @@
 - [Web Scraping Agent](Examples-Web-Scraping-Agent)
 
 ### Reference
+- [CLI Reference](CLI-Reference) ⭐ New!
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
 ### External Links
 - [Official Docs →](https://docs.connectonion.com)
-- [GitHub →](https://github.com/wu-changxing/connectonion)
+- [GitHub →](https://github.com/openonion/connectonion)
 - [Discord →](https://discord.gg/4xfD9k8AUF)
