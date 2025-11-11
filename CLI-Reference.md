@@ -91,7 +91,7 @@ co init --template custom --description "An agent that monitors GitHub repos"
 - `.co/config.toml` - Project configuration
 - `.gitignore` - Git ignore rules
 
-**Learn more:** [docs.connectonion.com/cli/init](https://docs.connectonion.com/cli/init)
+**Learn more:** [docs.connectonion.com/cli#init](https://docs.connectonion.com/cli#init)
 
 ---
 
@@ -137,7 +137,7 @@ my-agent/
 └── .gitignore         # Git ignore rules
 ```
 
-**Learn more:** [docs.connectonion.com/cli/create](https://docs.connectonion.com/cli/create)
+**Learn more:** [docs.connectonion.com/cli#create](https://docs.connectonion.com/cli#create)
 
 ---
 
@@ -160,7 +160,7 @@ co auth
 - You want to use managed LLM keys (no need to provide your own API keys)
 - You want to use `co/` models like `co/gpt-4o-mini`, `co/claude-sonnet-4`
 
-**Learn more:** [docs.connectonion.com/cli/auth](https://docs.connectonion.com/cli/auth)
+**Learn more:** [docs.connectonion.com/cli#auth](https://docs.connectonion.com/cli#auth)
 
 ---
 
@@ -180,7 +180,7 @@ co status
 
 **Note:** Does not require re-authentication. Uses saved token from `co auth`.
 
-**Learn more:** [docs.connectonion.com/cli/status](https://docs.connectonion.com/cli/status)
+**Learn more:** [docs.connectonion.com/cli#status](https://docs.connectonion.com/cli#status)
 
 ---
 
@@ -199,7 +199,7 @@ co reset
 - You want to start fresh with a new account
 - You lost access to your keys and need a new identity
 
-**Learn more:** [docs.connectonion.com/cli/reset](https://docs.connectonion.com/cli/reset)
+**Learn more:** [docs.connectonion.com/cli#reset](https://docs.connectonion.com/cli#reset)
 
 ---
 
@@ -259,7 +259,7 @@ $ co doctor
 - Authentication failures
 - Incorrect file permissions
 
-**Learn more:** [docs.connectonion.com/cli/doctor](https://docs.connectonion.com/cli/doctor)
+**Learn more:** [docs.connectonion.com/cli#doctor](https://docs.connectonion.com/cli#doctor)
 
 ---
 
@@ -286,7 +286,7 @@ co browser "click on login button"
 co -b "fill form with test data"
 ```
 
-**Learn more:** [docs.connectonion.com/cli/browser](https://docs.connectonion.com/cli/browser)
+**Learn more:** [docs.connectonion.com/cli#browser](https://docs.connectonion.com/cli#browser)
 
 ---
 
