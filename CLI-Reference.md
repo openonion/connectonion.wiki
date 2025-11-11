@@ -203,6 +203,66 @@ co reset
 
 ---
 
+### `co doctor` - Diagnose Installation Issues
+
+Run comprehensive diagnostics on your ConnectOnion installation.
+
+**Usage:**
+```bash
+co doctor
+```
+
+**What it checks:**
+- **System Info:** ConnectOnion version, Python version, virtual environment status, command location
+- **Configuration:** Config files, keys directory, API keys, agent identity
+- **Connectivity:** Backend reachability, authentication status, network connectivity
+
+**Example output:**
+```bash
+$ co doctor
+
+🔍 ConnectOnion Diagnostics
+
+┌─ System ─────────────────────────────────┐
+│ Version        ✓ 0.0.7                   │
+│ Python         ✓ 3.11.5                  │
+│ Environment    ✓ Virtual environment     │
+│ Command        ✓ /Users/you/venv/bin/co  │
+└──────────────────────────────────────────┘
+
+┌─ Configuration ──────────────────────────┐
+│ Config         ✓ .co/config.toml         │
+│ Keys           ✓ .co/keys/agent.key      │
+│ API Key        ✓ Found in environment    │
+└──────────────────────────────────────────┘
+
+┌─ Connectivity ───────────────────────────┐
+│ Backend        ✓ https://oo.openonion.ai │
+│ Authentication ✓ Valid credentials       │
+└──────────────────────────────────────────┘
+
+✅ Diagnostics complete!
+```
+
+**When to use:**
+- `co` command not found
+- API key problems
+- Authentication failures
+- Network connectivity issues
+- File permission errors
+- General troubleshooting
+
+**Common issues it detects:**
+- Missing `co` command in PATH
+- Python version incompatibility
+- Missing or invalid API keys
+- Authentication failures
+- Incorrect file permissions
+
+**Learn more:** [docs.connectonion.com/cli/doctor](https://docs.connectonion.com/cli/doctor)
+
+---
+
 ### `co browser` - Execute Browser Automation
 
 Execute browser automation commands using natural language.
