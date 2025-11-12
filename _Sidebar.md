@@ -11,7 +11,8 @@
 - [Creating Custom Tools](Tutorials-Creating-Custom-Tools)
 
 ### How-To Guides
-- [Use Managed Keys](How-To-Use-Managed-Keys) ⭐ New!
+- [Use Plugins](How-To-Use-Plugins) ⭐ New!
+- [Use Managed Keys](How-To-Use-Managed-Keys)
 - [Use Auto-Debug](How-To-Use-Auto-Debug)
 - [Debug Agent Errors](How-To-Debug-Agent-Errors)
 - [Deploy to Production](How-To-Deploy-To-Production)
