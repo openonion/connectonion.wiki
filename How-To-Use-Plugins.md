@@ -30,6 +30,72 @@ on_events=[after_llm(handler1), after_tool(handler2)]
 plugins=[reflection, logger]
 ```
 
+## Built-in Plugins
+
+ConnectOnion provides ready-to-use plugins in `useful_plugins`:
+
+### Reflection Plugin
+
+Generates insights after each tool execution:
+
+```python
+from connectonion import Agent
+from connectonion.useful_plugins import reflection
+
+agent = Agent("assistant", tools=[search], plugins=[reflection])
+
+agent.input("Search for Python")
+# 💭 We learned that Python is a popular high-level programming language...
+```
+
+### ReAct Plugin
+
+Uses ReAct-style reasoning to plan next steps:
+
+```python
+from connectonion import Agent
+from connectonion.useful_plugins import react
+
+agent = Agent("assistant", tools=[search], plugins=[react])
+
+agent.input("Search for Python and explain it")
+# 🤔 We learned Python is widely used. We should next explain its key features...
+```
+
+### Image Result Formatter Plugin
+
+Converts base64 image results to proper image messages for vision models:
+
+```python
+from connectonion import Agent
+from connectonion.useful_plugins import image_result_formatter
+
+agent = Agent("assistant", tools=[take_screenshot], plugins=[image_result_formatter])
+
+agent.input("Take a screenshot and describe what you see")
+# 🖼️  Formatted tool result as image (image/png)
+# Now the LLM can see the actual image, not just base64 text!
+```
+
+**When to use:** Tools that return screenshots, generated images, or any visual data as base64.
+
+**Supported formats:** PNG, JPEG, WebP, GIF
+
+### Using Multiple Built-in Plugins
+
+```python
+from connectonion import Agent
+from connectonion.useful_plugins import reflection, react, image_result_formatter
+
+agent = Agent(
+    name="visual_researcher",
+    tools=[take_screenshot, search, analyze],
+    plugins=[image_result_formatter, reflection, react]
+)
+
+# Get image formatting + reflection + reasoning!
+```
+
 ## Step 1: Create Your First Plugin
 
 A plugin is just a list of event handlers:
