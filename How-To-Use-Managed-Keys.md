@@ -83,7 +83,7 @@ Hello! How can I help you today?
 
 Star our GitHub repo for an extra 100K tokens:
 
-👉 **[Star ConnectOnion on GitHub](https://github.com/wu-changxing/connectonion)** 👈
+👉 **[Star ConnectOnion on GitHub](https://github.com/openonion/connectonion)** 👈
 
 After starring, your token balance automatically increases by +100K tokens!
 
@@ -339,13 +339,11 @@ agent = Agent("production", model="gpt-5")  # Uses OPENAI_API_KEY
 
 ```python
 # Test idea quickly without API setup
-agent = Agent("prototype", model="co/gpt-5")
-
 def analyze(data: str) -> str:
     """Analyze data."""
     return f"Analysis: {data}"
 
-agent.tools = [analyze]
+agent = Agent("prototype", model="co/gpt-5", tools=[analyze])
 agent.input("Analyze this dataset: ...")
 
 # Works immediately - no keys, no config!

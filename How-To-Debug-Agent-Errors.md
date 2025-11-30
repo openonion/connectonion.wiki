@@ -599,9 +599,9 @@ When something goes wrong:
    - [Web Scraping Agent](Examples-Web-Scraping-Agent)
 
 3. **Community help:**
-   - [GitHub Discussions](https://github.com/wu-changxing/connectonion/discussions)
+   - [GitHub Discussions](https://github.com/openonion/connectonion/discussions)
    - [Discord Server](https://discord.gg/4xfD9k8AUF)
-   - [Open an issue](https://github.com/wu-changxing/connectonion/issues)
+   - [Open an issue](https://github.com/openonion/connectonion/issues)
 
 4. **Documentation:**
    - [Official Docs](https://docs.connectonion.com)

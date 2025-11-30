@@ -589,12 +589,12 @@ agent.auto_debug()  # Don't forget this!
 
 4. **Ask the community:**
    - [Discord Server](https://discord.gg/4xfD9k8AUF)
-   - [GitHub Discussions](https://github.com/wu-changxing/connectonion/discussions)
-   - [Open an Issue](https://github.com/wu-changxing/connectonion/issues)
+   - [GitHub Discussions](https://github.com/openonion/connectonion/discussions)
+   - [Open an Issue](https://github.com/openonion/connectonion/issues)
 
 ### Error not listed here?
 
-Please [open an issue](https://github.com/wu-changxing/connectonion/issues) or ask in [Discord](https://discord.gg/4xfD9k8AUF) so we can add it to this guide!
+Please [open an issue](https://github.com/openonion/connectonion/issues) or ask in [Discord](https://discord.gg/4xfD9k8AUF) so we can add it to this guide!
 
 ---
 

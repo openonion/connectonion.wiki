@@ -651,5 +651,5 @@ except Exception as e:
 
 **Need Help?**
 - [Discord Community](https://discord.gg/4xfD9k8AUF)
-- [GitHub Discussions](https://github.com/wu-changxing/connectonion/discussions)
+- [GitHub Discussions](https://github.com/openonion/connectonion/discussions)
 - [Official Documentation](https://docs.connectonion.com)

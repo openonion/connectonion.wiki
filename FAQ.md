@@ -479,14 +479,14 @@ Optional. `@xray` without `auto_debug()` just adds enhanced logging (minimal ove
 
 2. **Community:**
    - [Discord Server](https://discord.gg/4xfD9k8AUF)
-   - [GitHub Discussions](https://github.com/wu-changxing/connectonion/discussions)
+   - [GitHub Discussions](https://github.com/openonion/connectonion/discussions)
 
 3. **Report bugs:**
-   - [GitHub Issues](https://github.com/wu-changxing/connectonion/issues)
+   - [GitHub Issues](https://github.com/openonion/connectonion/issues)
 
 ### My question isn't answered here
 
-Ask in our [Discord community](https://discord.gg/4xfD9k8AUF) or [GitHub Discussions](https://github.com/wu-changxing/connectonion/discussions)!
+Ask in our [Discord community](https://discord.gg/4xfD9k8AUF) or [GitHub Discussions](https://github.com/openonion/connectonion/discussions)!
 
 ---
 

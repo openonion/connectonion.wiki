@@ -592,4 +592,4 @@ Common patterns:
 
 ---
 
-**Complete code:** [Download web_scraper.py](https://github.com/wu-changxing/connectonion/tree/main/examples/web_scraper.py)
+**Complete code:** [Download web_scraper.py](https://github.com/openonion/connectonion/tree/main/examples/web_scraper.py)
