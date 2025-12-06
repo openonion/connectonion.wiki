@@ -118,7 +118,11 @@ agent = Agent("bot", model="co/o1-mini")         # Fast reasoning
 ### Google Gemini Models
 
 ```python
-# Gemini 2.5 (newest)
+# Gemini 3 (newest - state-of-the-art reasoning)
+agent = Agent("bot", model="co/gemini-3-pro-preview")        # Most intelligent, 1M context
+agent = Agent("bot", model="co/gemini-3-pro-image-preview")  # Image generation
+
+# Gemini 2.5
 agent = Agent("bot", model="co/gemini-2.5-pro")  # Best for long context (2M tokens)
 
 # Gemini 2.0
@@ -146,7 +150,7 @@ agent = Agent("bot", model="co/claude-3-5-sonnet") # Excellent at coding
 agent = Agent("bot", model="co/claude-3-5-haiku")  # Fast, cost-effective
 ```
 
-**Total: 16+ models across 3 providers** - all with zero setup!
+**Total: 18+ models across 3 providers** - all with zero setup!
 
 ---
 
@@ -542,7 +546,7 @@ agent = agents.initialize_agent(...)
 Now that you know how to use managed keys:
 
 **Explore Models:**
-- [Models Documentation](https://docs.connectonion.com/models) - Complete model list
+- [Models Documentation](https://docs.connectonion.com/concepts/models) - Complete model list
 - Try different models with [Model Comparison Example](#example-3-model-comparison)
 
 **Build Agents:**
