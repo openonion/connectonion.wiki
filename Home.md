@@ -52,16 +52,34 @@ That's it! The CLI handles API key setup automatically.
 
 ## 🎯 Why ConnectOnion?
 
+Most frameworks give you a way to call LLMs. ConnectOnion gives you everything around it — so you only write prompt and tools.
+
 **Keep Simple Things Simple**
 - 2-line agent creation: `Agent("name").input("task")`
-- Functions become tools automatically
+- Functions become tools automatically — no schema writing, no interface wiring
 - No complex configuration files
 
 **Make Complicated Things Possible**
 - Interactive debugging with `auto_debug()`
-- Behavior tracking and logging
-- Trust policies for security
-- Multi-agent coordination (coming soon)
+- Behavior tracking and automatic logging
+- Trust policies for multi-agent security
+- Plugin system with Claude Code-equivalent capabilities
+
+### What Other Frameworks Don't Have
+
+**Built-in AI Programmer** — Run `co ai` to get an AI coding assistant that deeply understands ConnectOnion. It's built *with* ConnectOnion and fully open-source.
+
+**Built-in Frontend & Backend** — Other frameworks: write agent → build FastAPI → build React frontend → wire APIs → deploy. ConnectOnion: write prompt and tools → deploy. Frontend at [chat.openonion.ai](https://chat.openonion.ai), all open-source.
+
+**Ready-to-Use Tool Ecosystem** — `bash`, `Shell`, `FileTools`, `BrowserAutomation`, `Gmail`, `Outlook`, `GoogleCalendar`, `Memory`, `TodoList` — import and use. Need to customize? `co copy Gmail` copies the source into your project.
+
+**Built-in Approval System** — Dangerous operations automatically trigger approval. Plugin-based: turn it off, customize it, or replace it.
+
+**Skills System** — Reusable workflows with automatic permission scoping. Auto-discovers Claude Code skills from `.claude/skills/` — no conversion needed.
+
+**Claude Code-Equivalent Plugins** — `auto_compact` (context compression), `subagents` (sub-agent spawning), `ulw` (autonomous work mode), `tool_approval` (web approval UI) — these mirror Claude Code's internal capabilities, open to any agent.
+
+**Multi-Agent Trust System** — Trust decisions happen before LLM involvement — zero token cost for 90% of cases. Three presets: `open` (dev), `careful` (staging), `strict` (production).
 
 ## 📚 Learning Path
 
