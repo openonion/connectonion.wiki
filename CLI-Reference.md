@@ -65,7 +65,7 @@ co init [OPTIONS]
 co init
 
 # Use a specific template without prompts
-co init --template playwright
+co init --template browser
 
 # Skip all prompts, use defaults
 co init --yes
@@ -78,7 +78,7 @@ co init --template custom --description "An agent that monitors GitHub repos"
 ```
 
 **Options:**
-- `--template, -t NAME` - Template to use: minimal, playwright, custom
+- `--template, -t NAME` - Template to use: minimal, coder, browser, web-research, custom
 - `--yes, -y` - Skip prompts, use defaults
 - `--ai / --no-ai` - Enable or disable AI features
 - `--key KEY` - API key for AI provider (or use .env)
@@ -110,7 +110,7 @@ co create [NAME] [OPTIONS]
 co create my-agent
 
 # With specific template
-co create my-agent --template playwright
+co create my-agent --template coder
 
 # Skip prompts
 co create my-agent --yes
@@ -121,7 +121,7 @@ co create email-bot --ai --key sk-xxx
 
 **Options:**
 - `name` - Project name (positional argument)
-- `--template, -t NAME` - Template: minimal, playwright, custom
+- `--template, -t NAME` - Template: minimal, coder, browser, web-research, custom
 - `--yes, -y` - Skip prompts, use defaults
 - `--ai / --no-ai` - Enable or disable AI features
 - `--key KEY` - API key for AI provider (or use .env)
@@ -263,28 +263,35 @@ $ co doctor
 
 ---
 
-### `co browser` - Execute Browser Automation
+### `co browser` - Drive a Browser
 
-Execute browser automation commands using natural language.
+Drive one persistent browser from the shell. Call a browser function directly, or use `do` for the AI agent. The browser stays open between commands (one shared session) until you `close`.
 
 **Usage:**
 ```bash
-co browser "COMMAND"
-co -b "COMMAND"        # Shortcut
+co browser <function> [args]      # run a browser function directly (deterministic)
+co browser do "<instruction>"     # let the AI agent do it (natural language)
+co browser close                  # close the browser, stop the session
+co browser help                   # list every browser function
 ```
 
 **Examples:**
 ```bash
-# Take a screenshot
-co browser "screenshot localhost:3000"
-co -b "screenshot localhost:3000"
+# Direct function calls
+co browser go_to news.ycombinator.com
+co browser get_current_url
+co browser take_screenshot /tmp/shot.png
+co browser get_links_from_page          # one link per line (pipeable)
 
-# Click on elements
-co browser "click on login button"
+# Natural language (AI agent on the same browser)
+co browser do "click the login button and open the dashboard"
 
-# Fill forms
-co -b "fill form with test data"
+# Scripting: clean stdout, exit codes, --headless for CI
+url=$(co browser get_current_url)
+co browser --headless go_to "$DEPLOY_URL"
 ```
+
+**Discover functions:** `co browser help` lists every callable function with its arguments.
 
 **Learn more:** [docs.connectonion.com/cli/browser](https://docs.connectonion.com/cli/browser)
 
@@ -296,7 +303,6 @@ These options work with any command:
 
 - `--help, -h` - Show help message
 - `--version` - Show version number
-- `--browser, -b CMD` - Quick browser command (shortcut for `co browser`)
 
 ## Templates
 
@@ -315,7 +321,49 @@ Basic agent setup with essential tools.
 co create my-agent --template minimal
 ```
 
-### `playwright`
+### `coder`
+Agent with filesystem and shell access for coding tasks.
+
+**Best for:**
+- Code generation and editing
+- Refactoring existing codebases
+- Running tests and shell commands
+- File search and manipulation
+
+**Example:**
+```bash
+co create my-coder --template coder
+```
+
+**Includes:**
+- `bash`, `read_file`, `edit`, `write`, `glob`, `grep` tools
+- Interactive REPL loop
+- 50 max iterations for complex tasks
+
+**Template code (`agent.py`):**
+```python
+from connectonion import Agent, bash, read_file, edit, glob, grep, write
+
+agent = Agent(
+    name="coder",
+    system_prompt="prompt.md",
+    tools=[bash, read_file, edit, glob, grep, write],
+    model="co/gemini-2.5-pro",
+    max_iterations=50,
+)
+
+if __name__ == "__main__":
+    while True:
+        user_input = input("You: ").strip()
+        if user_input.lower() in ["quit", "exit", "q"]:
+            break
+        if not user_input:
+            continue
+        response = agent.input(user_input)
+        print(f"Agent: {response}\n")
+```
+
+### `browser`
 Agent with browser automation capabilities.
 
 **Best for:**
@@ -326,13 +374,27 @@ Agent with browser automation capabilities.
 
 **Example:**
 ```bash
-co create scraper --template playwright
+co create scraper --template browser
 ```
 
 **Includes:**
-- Playwright browser automation tools
-- Pre-configured browser context
-- Common web interaction patterns
+- `BrowserAutomation` class with full browser control
+- Pre-configured browser context (headless=True)
+- `image_result_formatter` and `ui_stream` plugins
+- `max_iterations=200` for long-running automation
+
+### `web-research`
+Agent for web research and information gathering.
+
+**Best for:**
+- Research tasks
+- Summarizing web content
+- Multi-source fact checking
+
+**Example:**
+```bash
+co create researcher --template web-research
+```
 
 ### `custom`
 AI-generated template from your description.
@@ -412,7 +474,7 @@ python agent.py
 co create my-project --yes
 
 # Or with specific template
-co create my-project --template playwright
+co create my-project --template coder
 ```
 
 ### Using Managed Keys
@@ -434,11 +496,13 @@ co status
 
 ### Browser Automation
 ```bash
-# Quick screenshot
-co -b "screenshot https://example.com"
+# Drive a browser from the shell
+co browser go_to example.com
+co browser take_screenshot /tmp/shot.png
+co browser do "find the cheapest plan and screenshot it"
 
 # Or create a full browser automation project
-co create scraper --template playwright
+co create scraper --template browser
 ```
 
 ## Tips & Best Practices
@@ -462,13 +526,15 @@ Use `--yes` for scripts and CI/CD:
 co init --yes --template minimal
 
 # Provide everything via flags
-co create bot --yes --template playwright --ai --key $OPENAI_KEY
+co create bot --yes --template browser --ai --key $OPENAI_KEY
 ```
 
 ### Template Selection
-- Start with `minimal` if you're new
-- Use `playwright` for web automation
-- Try `custom` for specialized needs
+- Start with `minimal` if you're new (includes file tools + browser)
+- Use `coder` for coding tasks (bash, file editing, no browser)
+- Use `browser` for dedicated browser automation workflows
+- Use `web-research` for web research and data extraction
+- Try `custom` for specialized needs (AI-generated)
 
 ### API Key Management
 **Option 1: Interactive (Recommended)**
@@ -536,7 +602,9 @@ co init --help
 
 # Valid templates are:
 co init --template minimal
-co init --template playwright
+co init --template coder
+co init --template browser
+co init --template web-research
 co init --template custom --description "your description"
 ```
 
