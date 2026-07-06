@@ -297,6 +297,49 @@ co browser --headless go_to "$DEPLOY_URL"
 
 ---
 
+### `co outlook` - Email from the Terminal
+
+Send, read, and search your Outlook mailbox from the shell. Requires connecting your Microsoft account once with `co auth microsoft`.
+
+**Usage:**
+```bash
+co outlook                              # show inbox as a numbered table
+co outlook inbox --last 25 --unread     # more emails / only unread
+co outlook read <#>                     # read email by its inbox number (marks it read)
+co outlook send <to> <subject> <body>   # send an email
+co outlook sent                         # recently sent emails
+co outlook search "<query>"             # search subject and body
+```
+
+**Examples:**
+```bash
+# Inbox, then read email #3 from the listing
+co outlook
+co outlook read 3
+
+# Send with CC and attachments (repeat --attach; Graph limit ~3MB total)
+co outlook send alice@example.com "Screenshots" "See attached" \
+  --cc bob@example.com --attach shot1.png --attach shot2.png
+
+# Schedule delivery: +30m, +2h, or a UTC ISO time
+# (Exchange deferred send - waits server-side, your machine can go offline)
+co outlook send alice@example.com "Reminder" "Standup in 30" --at +30m
+co outlook send alice@example.com "Launch" "We are live" --at 2026-07-06T15:30:00Z
+
+# Pipe the body from stdin with '-'
+git log --oneline -10 | co outlook send alice@example.com "This week" -
+```
+
+**Send options:**
+- `--cc`, `--bcc` - CC/BCC recipients (comma-separated)
+- `--attach, -a` - Attach a local file (repeat for multiple; ~3MB total limit)
+- `--at` - Schedule delivery: `+30m`, `+2h`, or a UTC ISO time
+- Body of `-` reads the message from stdin
+
+**Learn more:** [docs.connectonion.com/outlook](https://docs.connectonion.com/outlook)
+
+---
+
 ## Global Options
 
 These options work with any command:
