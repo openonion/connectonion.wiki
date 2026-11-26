@@ -14,8 +14,8 @@ A ready-to-run AI agent with example tools. By the end, you'll understand:
 
 ## Prerequisites
 
-- Python 3.9 or higher
-- An OpenAI API key ([get one here](https://platform.openai.com/api-keys))
+- Python 3.11 or higher
+- No manual API key setup required (`co init` / `co auth` sets up managed keys with **$5 free credit** using default model `co/gemini-3.7-flash`, or bring your own OpenAI / Anthropic / Gemini API key)
 
 ## Step 1: Install ConnectOnion
 
@@ -195,7 +195,7 @@ Now that you've built your first agent, explore more:
 
 **Problem: "No API key found"**
 ```
-Solution: Set OPENAI_API_KEY in .env file or environment
+Solution: Run `co init` or `co auth` for managed keys ($5 starter credit), or set OPENAI_API_KEY in .env
 ```
 
 **Problem: "Module not found: connectonion"**

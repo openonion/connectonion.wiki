@@ -365,7 +365,7 @@ agent = Agent(
 
 **3. Debug with auto_debug():**
 ```python
-from connectonion.decorators import xray
+from connectonion import xray
 
 @xray
 def problematic_tool():
@@ -442,14 +442,14 @@ pip list | grep connectonion
 
 **3. Check Python version:**
 ```bash
-python --version  # Must be 3.9+
+python --version  # Must be 3.11+
 ```
 
 **4. Use correct Python:**
 ```bash
 # If multiple Python versions:
-python3.9 -m pip install connectonion
-python3.9 your_script.py
+python3.11 -m pip install connectonion
+python3.11 your_script.py
 ```
 
 ### Error: "ModuleNotFoundError: No module named 'dotenv'"
@@ -472,8 +472,7 @@ from connectonion import auto_debug  # Error
 **Solution:**
 ```python
 # Correct imports:
-from connectonion import Agent
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 
 # Then use:
 agent = Agent("name")
@@ -605,12 +604,12 @@ When something goes wrong:
 
 4. **Documentation:**
    - [Official Docs](https://docs.connectonion.com)
-   - [API Reference](https://docs.connectonion.com/api)
+   - [Agent API Reference](https://docs.connectonion.com/agent)
    - [Troubleshooting Guide](Troubleshooting)
 
 ---
 
 **Related Guides:**
-- [Use Auto-Debug](Use-Auto-Debug) - Debug interactively
+- [Use Auto-Debug](How-To-Use-Auto-Debug) - Debug interactively
 - [Creating Custom Tools](Tutorials-Creating-Custom-Tools) - Tool best practices
 - [FAQ](FAQ) - Common questions

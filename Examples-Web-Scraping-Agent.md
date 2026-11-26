@@ -2,6 +2,8 @@
 
 A complete example of an AI agent that can scrape websites, extract structured data, and analyze content. Learn how to build intelligent web scrapers with ConnectOnion.
 
+> **⚡ Tip — Persistent Browser CLI (`co browser`):** For JavaScript-heavy or logged-in websites, use ConnectOnion's built-in persistent Chrome harness (`co browser go_to example.com`, `co browser do "extract pricing table"`) or `--template browser` with zero custom scraping boilerplate. See [Browser Agent Examples](https://docs.connectonion.com/examples/browser).
+
 ## What This Agent Does
 
 The Web Scraping Agent can:
@@ -20,8 +22,7 @@ The Web Scraping Agent can:
 ## Complete Code
 
 ```python
-from connectonion import Agent
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 import requests
 from bs4 import BeautifulSoup
 from typing import Optional
@@ -588,8 +589,8 @@ Common patterns:
 - [Debug Agent Errors](How-To-Debug-Agent-Errors)
 
 **More Examples:**
-- [Email Agent](Email-Agent-Example)
+- [Email Agent](Examples-Email-Agent-Example)
 
 ---
 
-**Complete code:** [Download web_scraper.py](https://github.com/openonion/connectonion/tree/main/examples/web_scraper.py)
+**Browser automation examples:** [Browser Agent Examples](https://docs.connectonion.com/examples/browser)

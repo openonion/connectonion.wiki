@@ -44,14 +44,14 @@ co auth
 **What happens:**
 ```
 Opening browser for authentication...
-✅ Authenticated successfully! Token saved to ~/.co/auth.json
+✅ Authenticated successfully! Credentials saved to ~/.co/keys.env
 📧 Your email: 0x1234abcd@mail.openonion.ai (activated)
-🎁 Free tokens: 100,000 tokens to get started
+🎁 Starter credit: $5.00 in free model credit ready to use
 ```
 
 ### Step 2: Use Any Model
 
-Add `co/` prefix to any model name:
+By default, ConnectOnion uses `co/gemini-3.7-flash`, or you can add the `co/` prefix to any supported model name:
 
 ```python
 from connectonion import Agent
@@ -79,13 +79,13 @@ Hello! How can I help you today?
 
 ---
 
-##⭐ Bonus: Free Tokens
+## ⭐ Starter Model Credit
 
-Star our GitHub repo for an extra 100K tokens:
+New accounts initialized with `co init` or `co auth` automatically receive **$5 in free model credit**:
 
 👉 **[Star ConnectOnion on GitHub](https://github.com/openonion/connectonion)** 👈
 
-After starring, your token balance automatically increases by +100K tokens!
+Check your remaining balance anytime with `co status` or at [o.openonion.ai](https://o.openonion.ai).
 
 ---
 
@@ -118,21 +118,16 @@ agent = Agent("bot", model="co/o1-mini")         # Fast reasoning
 ### Google Gemini Models
 
 ```python
-# Gemini 3 (newest - state-of-the-art reasoning)
-agent = Agent("bot", model="co/gemini-3-pro-preview")        # Most intelligent, 1M context
+# Default ConnectOnion model (fast, capable, cost-effective)
+agent = Agent("bot", model="co/gemini-3.7-flash")
+
+# Gemini 3 Pro
+agent = Agent("bot", model="co/gemini-3-pro-preview")        # High-intelligence, 1M context
 agent = Agent("bot", model="co/gemini-3-pro-image-preview")  # Image generation
 
 # Gemini 2.5
-agent = Agent("bot", model="co/gemini-2.5-pro")  # Best for long context (2M tokens)
-
-# Gemini 2.0
-agent = Agent("bot", model="co/gemini-2.0-flash-exp")         # Experimental, fast
-agent = Agent("bot", model="co/gemini-2.0-flash-thinking-exp") # With reasoning
-
-# Gemini 1.5
-agent = Agent("bot", model="co/gemini-1.5-pro")     # 2M token context
-agent = Agent("bot", model="co/gemini-1.5-flash")   # Fast, 1M context
-agent = Agent("bot", model="co/gemini-1.5-flash-8b") # High-volume, low cost
+agent = Agent("bot", model="co/gemini-2.5-pro")              # Long context
+agent = Agent("bot", model="co/gemini-2.5-flash")            # Fast multimodal
 ```
 
 ### Anthropic Claude Models
@@ -198,7 +193,7 @@ agent = Agent("bot", model="gpt-5")  # No co/ prefix
 | **Models** | All providers instantly | Limited to your keys |
 | **Cost** | Usage-based | Direct provider billing |
 | **Best for** | Getting started, prototyping | Production, high-volume |
-| **Free tier** | 100K tokens | No |
+| **Free tier** | $5 starter credit | No |
 
 ---
 
@@ -304,17 +299,17 @@ Understanding the flow helps debug issues:
 ```
 1. You run: co auth
    ↓
-2. Browser opens to https://openonion.ai/auth
+2. Browser opens to https://o.openonion.ai
    ↓
 3. You log in (GitHub/Google/Email)
    ↓
-4. Token saved to ~/.co/auth.json
+4. Token saved to ~/.co/keys.env
    ↓
-5. You use co/ prefix in code
+5. You use co/ prefix in code (default: co/gemini-3.7-flash)
    ↓
-6. ConnectOnion reads token from ~/.co/auth.json
+6. ConnectOnion reads token from ~/.co/keys.env
    ↓
-7. Request proxied through OpenOnion.ai
+7. Request proxied through oo.openonion.ai
    ↓
 8. Response returned to your code
 ```
@@ -385,8 +380,8 @@ Error: Not authenticated. Please run 'co auth' first.
 # Solution 1: Authenticate
 co auth
 
-# Solution 2: Check auth file exists
-ls -la ~/.co/auth.json
+# Solution 2: Check credentials file exists
+ls -la ~/.co/keys.env
 
 # Solution 3: Re-authenticate if token expired
 co auth
@@ -448,8 +443,8 @@ agent = Agent("bot", model="co/gpt-5")
 co auth --no-browser
 
 # Output:
-# Visit: https://openonion.ai/auth?token=abc123...
-# Then paste this URL in your browser
+# Visit: https://o.openonion.ai
+# Complete sign-in in your browser
 ```
 
 ---
@@ -482,16 +477,16 @@ def create_agent(name: str):
 agent = create_agent("helper")
 ```
 
-### Cost Tracking (Coming Soon)
+### Cost Tracking
 
 ```bash
-# Check usage (feature coming soon)
+# Check usage and remaining credit
 co status
 
 # Output:
 # ✅ Authenticated as: user@example.com
-# 📊 Usage today: 15,234 tokens ($0.31)
-# 💳 Plan: Free tier (84,766 tokens remaining)
+# 📊 Usage today: $0.31
+# 💳 Balance: $4.69 remaining
 ```
 
 ### Team Collaboration (Coming Soon)
@@ -546,7 +541,7 @@ agent = agents.initialize_agent(...)
 Now that you know how to use managed keys:
 
 **Explore Models:**
-- [Models Documentation](https://docs.connectonion.com/concepts/models) - Complete model list
+- [Models Documentation](https://docs.connectonion.com/models) - Complete model list
 - Try different models with [Model Comparison Example](#example-3-model-comparison)
 
 **Build Agents:**
@@ -555,7 +550,7 @@ Now that you know how to use managed keys:
 
 **Production:**
 - Learn when to switch to your own keys
-- [Deploy to Production](Deploy-To-Production) - Production best practices
+- [Deploy to Production](How-To-Deploy-To-Production) - Production best practices
 
 ---
 
@@ -576,7 +571,7 @@ Now that you know how to use managed keys:
 ## FAQ
 
 **Q: Is this free?**
-A: Yes! Free tier includes 100,000 tokens. ⭐ Star our repo for +100K bonus tokens.
+A: Yes! New accounts include **$5 in free starter model credit** via `co init` or `co auth`.
 
 **Q: Do I need accounts with OpenAI/Google/Anthropic?**
 A: No! That's the whole point - manage keys manages everything.
@@ -584,8 +579,8 @@ A: No! That's the whole point - manage keys manages everything.
 **Q: Can I use managed keys AND my own keys in the same project?**
 A: Yes! Mix and match:
 ```python
-dev_agent = Agent("dev", model="co/gpt-5-mini")  # Managed
-prod_agent = Agent("prod", model="gpt-5")        # Your key
+dev_agent = Agent("dev", model="co/gemini-3.7-flash")  # Managed
+prod_agent = Agent("prod", model="gpt-5")              # Your key
 ```
 
 **Q: What happens to my prompts?**
@@ -595,7 +590,7 @@ A: Proxied through OpenOnion servers but **not stored** by default. Privacy-focu
 A: Team features coming soon. For now, each developer needs their own `co auth`.
 
 **Q: How do I check my token usage?**
-A: `co status` command is coming soon. For now, check [dashboard.openonion.ai](https://dashboard.openonion.ai)
+A: Run `co status` in your terminal or visit [o.openonion.ai](https://o.openonion.ai).
 
 **Q: Can I use this in production?**
 A: Yes, but for high-volume production, consider using your own API keys for direct billing and lower latency.

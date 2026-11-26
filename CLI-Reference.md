@@ -1,6 +1,6 @@
 # CLI Reference: Complete Command Guide
 
-The ConnectOnion CLI (`co`) provides everything you need to create, manage, and deploy AI agents. This guide covers all commands, options, and help features.
+The ConnectOnion CLI (`co`) is the open-source **agent CLI harness** — giving Claude Code, Codex, Cursor, and Python agents one progressive-disclosure command line for Gmail (`co gmail`), Outlook (`co outlook`), a persistent logged-in Chrome browser (`co browser`), local cross-session Markdown memory (`co rem`), coding-agent skill linking (`co skills link`), CLI legibility checks (`co audit`), and project scaffolding (`co init`, `co create`, `co auth`). This guide covers core commands, options, and workflows.
 
 ## Getting Help
 
@@ -157,8 +157,8 @@ co auth
 4. Saves the token for future use
 
 **When to use:**
-- You want to use managed LLM keys (no need to provide your own API keys)
-- You want to use `co/` models like `co/gpt-4o-mini`, `co/claude-sonnet-4`
+- You want to use managed LLM keys (includes `$5` starter credit — no need to provide your own API keys)
+- You want to use `co/` models like `co/gemini-3.7-flash` (default), `co/gpt-4o-mini`, `co/claude-sonnet-4`
 
 **Learn more:** [docs.connectonion.com/cli/auth](https://docs.connectonion.com/cli/auth)
 
@@ -224,10 +224,10 @@ $ co doctor
 🔍 ConnectOnion Diagnostics
 
 ┌─ System ─────────────────────────────────┐
-│ Version        ✓ 0.0.7                   │
-│ Python         ✓ 3.11.5                  │
+│ Version        ✓ 1.9.6                   │
+│ Python         ✓ 3.12.7                  │
 │ Environment    ✓ Virtual environment     │
-│ Command        ✓ /Users/you/venv/bin/co  │
+│ Command        ✓ /usr/local/bin/co       │
 └──────────────────────────────────────────┘
 
 ┌─ Configuration ──────────────────────────┐
@@ -293,7 +293,7 @@ co browser --headless go_to "$DEPLOY_URL"
 
 **Discover functions:** `co browser help` lists every callable function with its arguments.
 
-**Learn more:** [docs.connectonion.com/cli/browser](https://docs.connectonion.com/cli/browser)
+**Learn more:** [docs.connectonion.com/cli/browser-command](https://docs.connectonion.com/cli/browser-command)
 
 ---
 
@@ -391,7 +391,7 @@ agent = Agent(
     name="coder",
     system_prompt="prompt.md",
     tools=[bash, read_file, edit, glob, grep, write],
-    model="co/gemini-2.5-pro",
+    model="co/gemini-3.7-flash",
     max_iterations=50,
 )
 
@@ -477,7 +477,7 @@ name = "my-agent"
 created = "2024-11-05T14:23:45"
 
 [cli]
-version = "1.0.0"
+version = "1.9.6"
 ```
 
 ### `~/.co/` (Global)
@@ -525,11 +525,11 @@ co create my-project --template coder
 # 1. Authenticate once
 co auth
 
-# 2. Use co/ models in your agent
+# 2. Use co/ models in your agent (co/gemini-3.7-flash is the default)
 # In agent.py:
 agent = Agent(
     name="assistant",
-    model="co/gpt-4o-mini",  # Managed key
+    model="co/gemini-3.7-flash",  # Managed key
     tools=[...]
 )
 

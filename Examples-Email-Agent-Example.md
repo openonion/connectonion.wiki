@@ -1,6 +1,15 @@
 # Example: Email Agent - Search and Send Emails with AI
 
-A complete, working example of an AI agent that can search for emails and send messages. This example demonstrates tool creation, error handling, and real-world API integration.
+A complete, working example of an AI agent that can search for emails and send messages.
+
+> **⚡ Recommended Zero-OAuth Way (3 Lines):** ConnectOnion includes built-in Gmail CLI and SDK tools — no Google Cloud project or `credentials.json` required!
+> ```bash
+> co auth google            # Authenticate once in browser
+> co gmail                  # Read, search, and send from the CLI (or Claude Code / Codex)
+> ```
+> Or in Python: `from connectonion import Agent, Gmail; Agent("mail", tools=[Gmail()]).input("Summarize unread emails")`. See the [AI Agent Gmail Guide](https://docs.connectonion.com/guides/ai-agent-gmail).
+>
+> Below is a full custom-tool tutorial if you want to build your own low-level Google API integration from scratch.
 
 ## What This Agent Does
 
@@ -18,8 +27,7 @@ The Email Agent can:
 ## Complete Code
 
 ```python
-from connectonion import Agent
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -449,8 +457,8 @@ def search_emails(...):
 - [Deploy to Production](How-To-Deploy-To-Production)
 
 **More Examples:**
-- [Web Scraping Agent](Web-Scraping-Agent)
+- [Web Scraping Agent](Examples-Web-Scraping-Agent)
 
 ---
 
-**Complete code:** [Download email_agent.py](https://github.com/openonion/connectonion/tree/main/examples/email_agent.py)
+**Complete guide:** [AI Agent Gmail Guide](https://docs.connectonion.com/guides/ai-agent-gmail)

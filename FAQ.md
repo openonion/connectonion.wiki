@@ -6,21 +6,22 @@ Common questions about ConnectOnion and AI agents. Can't find your question? Ask
 
 ### What is ConnectOnion?
 
-ConnectOnion is a Python framework for building AI agents that can use tools, make decisions, and complete tasks. It makes it easy to create agents that interact with APIs, databases, files, and more.
+ConnectOnion (`co`) is an open-source Agent CLI harness and Python AI agent framework. It gives coding agents (Claude Code, Codex, Cursor) and custom Python agents one command line for Gmail, Outlook, persistent logged-in Chrome (`co browser`), chat apps, files, and local Markdown memory (`co rem`), plus a lightweight Python SDK.
 
 **Key features:**
-- Simple 2-line agent creation
+- Unified `co` CLI harness with progressive `--help` disclosure (`co browser`, `co gmail`, `co outlook`, `co rem`, `co skills link`, `co audit`)
+- Simple 2-line Python agent creation (`Agent("assistant").input("Hello!")`)
 - Functions automatically become tools
-- Interactive debugging with `auto_debug()`
-- Built-in behavior tracking
-- Multi-model support (OpenAI, Anthropic, Google)
+- Interactive debugging with `@xray` and `auto_debug()`
+- Multi-model support (default `co/gemini-3.7-flash`, plus OpenAI, Anthropic, Google, and local models)
 
 ### Is ConnectOnion free?
 
-Yes! ConnectOnion is open source and free to use. However, you'll need API keys from LLM providers (OpenAI, Anthropic, etc.) which have their own pricing.
+Yes! ConnectOnion is open source (Apache-2.0) and free to use. New accounts created via `co init` or `co auth` include **$5 in starter model credit** for `co/` managed models, or you can bring your own API keys from LLM providers.
 
 **Cost breakdown:**
-- ConnectOnion framework: **Free**
+- ConnectOnion CLI & framework: **Free (Apache-2.0)**
+- Managed `co/` keys: **$5 starter credit** via `co init` / `co auth`, then pay-as-you-go
 - OpenAI API: Pay per token ([pricing](https://openai.com/pricing))
 - Anthropic API: Pay per token ([pricing](https://www.anthropic.com/pricing))
 - Google Gemini: Has free tier ([pricing](https://ai.google.dev/pricing))
@@ -44,7 +45,7 @@ Yes! ConnectOnion is open source and free to use. However, you'll need API keys 
 
 ### What Python version do I need?
 
-**Python 3.9 or higher** is required.
+**Python 3.11 or higher** is required.
 
 Check your version:
 ```bash
@@ -54,7 +55,7 @@ python --version
 Upgrade if needed:
 ```bash
 # Mac/Linux
-brew install python@3.9
+brew install python@3.12
 
 # Windows
 # Download from python.org
@@ -62,7 +63,7 @@ brew install python@3.9
 
 ### Can I use ConnectOnion for commercial projects?
 
-Yes! ConnectOnion is MIT licensed - use it for anything, including commercial projects.
+Yes! ConnectOnion is Apache-2.0 licensed ([Apache License 2.0](https://github.com/openonion/connectonion/blob/main/LICENSE)) - use it for anything, including commercial projects.
 
 ## Getting Started
 
@@ -76,12 +77,11 @@ That's it! See the [Quick Start Guide](Quick-Start) for next steps.
 
 ### Do I need an OpenAI API key?
 
-Yes, you need an API key from a supported LLM provider:
-- **OpenAI** (recommended for beginners)
-- **Anthropic** (Claude models)
-- **Google** (Gemini models)
-
-Get an OpenAI key: https://platform.openai.com/api-keys
+No! Run `co init` or `co auth` to get started immediately with ConnectOnion's managed keys (includes **$5 free credit**, using default model `co/gemini-3.7-flash`). You can also bring your own API key from any supported provider:
+- **Managed keys (`co/`)**: `co auth` (no provider signup required)
+- **OpenAI**: `OPENAI_API_KEY` ([get key](https://platform.openai.com/api-keys))
+- **Anthropic**: `ANTHROPIC_API_KEY` (Claude models)
+- **Google**: `GOOGLE_API_KEY` / `GEMINI_API_KEY` (Gemini models)
 
 ### How do I set up my API key?
 
@@ -217,7 +217,7 @@ agent = Agent("assistant")  # New agent, no history
 Use `auto_debug()`:
 
 ```python
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 
 @xray  # Mark tool as breakpoint
 def my_tool():
@@ -237,7 +237,7 @@ See [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide).
 `@xray` marks tools as debugging breakpoints:
 
 ```python
-from connectonion.decorators import xray
+from connectonion import xray
 
 @xray  # Agent pauses here when auto_debug() is on
 def critical_operation():
@@ -282,19 +282,19 @@ Or use `auto_debug()` for full control.
 
 ### Which model should I use?
 
-**For development/testing:**
+**Default (fast, capable, cost-effective):**
 ```python
-model="gpt-4o-mini"  # Fast, cheap, good enough
+model="co/gemini-3.7-flash"  # Default since ConnectOnion 1.6.6
 ```
 
-**For production (quality matters):**
+**For production (OpenAI / Anthropic):**
 ```python
-model="gpt-4o"  # More accurate, slower, expensive
+model="co/gpt-4o"            # Strong general-purpose reasoning
 ```
 
-**For complex reasoning:**
+**For complex coding & reasoning:**
 ```python
-model="o1-preview"  # Best reasoning, most expensive
+model="co/claude-sonnet-4"   # Strong coding & multi-step tool use
 ```
 
 ### How much does it cost to run an agent?
@@ -346,18 +346,24 @@ Track usage at: https://platform.openai.com/usage
 
 ### Can I use Claude or Gemini instead of GPT?
 
-Yes! ConnectOnion supports multiple providers:
+Yes! ConnectOnion uses `co/gemini-3.7-flash` by default and supports multiple providers directly or via `co/` managed keys:
 
-**Anthropic Claude:**
+**Managed Keys (zero provider setup via `co auth`):**
 ```python
-# Set ANTHROPIC_API_KEY in .env
-agent = Agent("assistant", model="claude-3-5-sonnet-20241022")
+agent = Agent("assistant", model="co/gemini-3.7-flash")
+agent = Agent("assistant", model="co/claude-sonnet-4")
 ```
 
-**Google Gemini:**
+**Anthropic Claude (own key):**
 ```python
-# Set GOOGLE_API_KEY in .env
-agent = Agent("assistant", model="gemini-2.0-flash-exp")
+# Set ANTHROPIC_API_KEY in .env
+agent = Agent("assistant", model="claude-sonnet-4-0")
+```
+
+**Google Gemini (own key):**
+```python
+# Set GEMINI_API_KEY in .env
+agent = Agent("assistant", model="gemini-2.5-pro")
 ```
 
 ### Why is my agent slow?

@@ -12,7 +12,7 @@ Learn how to package reusable capabilities with plugins and use them across mult
 ## Prerequisites
 
 - Basic understanding of ConnectOnion agents
-- Familiarity with the [event system](How-To-Use-Events.md)
+- Familiarity with the [event system](https://docs.connectonion.com/on_events)
 
 ## What is a Plugin?
 
@@ -27,39 +27,39 @@ Think of it like this:
 on_events=[after_llm(handler1), after_tool(handler2)]
 
 # plugins - list of event lists (reusable)
-plugins=[reflection, logger]
+plugins=[re_act, logger]
 ```
 
 ## Built-in Plugins
 
-ConnectOnion provides ready-to-use plugins in `useful_plugins`:
+ConnectOnion provides ready-to-use plugins in `connectonion.useful_plugins` (including `re_act`, `eval`, `image_result_formatter`, `auto_compact`, `subagents`, and `skills`):
 
-### Reflection Plugin
+### ReAct Plugin (`re_act`)
 
-Generates insights after each tool execution:
-
-```python
-from connectonion import Agent
-from connectonion.useful_plugins import reflection
-
-agent = Agent("assistant", tools=[search], plugins=[reflection])
-
-agent.input("Search for Python")
-# 💭 We learned that Python is a popular high-level programming language...
-```
-
-### ReAct Plugin
-
-Uses ReAct-style reasoning to plan next steps:
+Uses ReAct-style reasoning (Reason + Act) to plan next steps and reflect on tool results:
 
 ```python
 from connectonion import Agent
-from connectonion.useful_plugins import react
+from connectonion.useful_plugins import re_act
 
-agent = Agent("assistant", tools=[search], plugins=[react])
+agent = Agent("assistant", tools=[search], plugins=[re_act])
 
 agent.input("Search for Python and explain it")
-# 🤔 We learned Python is widely used. We should next explain its key features...
+# 🤔 Plans next steps before calling tools and evaluates results...
+```
+
+### Eval Plugin (`eval`)
+
+Evaluates tool execution outcomes after tool calls:
+
+```python
+from connectonion import Agent
+from connectonion.useful_plugins import eval
+
+agent = Agent("assistant", tools=[search], plugins=[eval])
+
+agent.input("Search for Python")
+# 💭 Evaluates whether tool output satisfies the current step...
 ```
 
 ### Image Result Formatter Plugin
@@ -85,15 +85,15 @@ agent.input("Take a screenshot and describe what you see")
 
 ```python
 from connectonion import Agent
-from connectonion.useful_plugins import reflection, react, image_result_formatter
+from connectonion.useful_plugins import re_act, eval, image_result_formatter
 
 agent = Agent(
     name="visual_researcher",
     tools=[take_screenshot, search, analyze],
-    plugins=[image_result_formatter, reflection, react]
+    plugins=[image_result_formatter, re_act, eval]
 )
 
-# Get image formatting + reflection + reasoning!
+# Get image formatting + ReAct planning + evaluation!
 ```
 
 ## Step 1: Create Your First Plugin
@@ -371,13 +371,13 @@ agent = Agent("assistant", plugins=[reflection])
 
 ## Next Steps
 
-- Learn more about the [Event System](How-To-Use-Events.md)
-- Use `llm_do` in plugins for [one-shot LLM calls](How-To-Use-llm_do.md)
-- Build complex agents with [tools](How-To-Create-Tools.md)
-- Debug plugins with [@xray](How-To-Use-Auto-Debug.md)
+- Learn more about the [Event System](https://docs.connectonion.com/on_events)
+- Use `llm_do` in plugins for [one-shot LLM calls](https://docs.connectonion.com/llm_do)
+- Build complex agents with [tools](Tutorials-Creating-Custom-Tools)
+- Debug plugins with [@xray](How-To-Use-Auto-Debug)
 
 ## See Also
 
-- [Event System Documentation](How-To-Use-Events.md)
-- [Building Your First Agent Tutorial](Tutorials-Building-Your-First-Agent.md)
-- [Tools Guide](How-To-Create-Tools.md)
+- [Event System Documentation](https://docs.connectonion.com/on_events)
+- [Building Your First Agent Tutorial](Tutorials-Building-Your-First-Agent)
+- [Tools Guide](Tutorials-Creating-Custom-Tools)

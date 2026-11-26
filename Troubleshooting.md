@@ -49,16 +49,16 @@ sudo apt install python3 python3-pip
 
 1. **Check Python version:**
    ```bash
-   python --version  # Must be 3.9+
+   python --version  # Must be 3.11+
    ```
 
 2. **Upgrade Python:**
    ```bash
    # Mac
-   brew install python@3.9
+   brew install python@3.12
 
    # Linux
-   sudo apt install python3.9
+   sudo apt install python3.12
    ```
 
 3. **Use correct package name:**
@@ -93,14 +93,14 @@ pip install connectonion
 
 ### "No API key found"
 
-**Full Error:**
-```
-Error: No OpenAI API key found. Set OPENAI_API_KEY environment variable.
-```
-
 **Solutions:**
 
-**1. Create `.env` file:**
+**0. Use ConnectOnion managed keys (fastest, includes $5 starter credit):**
+```bash
+co auth
+```
+
+**1. Or create `.env` file with your own provider key:**
 ```bash
 # In your project directory
 echo "OPENAI_API_KEY=sk-your-key-here" > .env
@@ -503,15 +503,15 @@ pip install python-dotenv
 
 ### "Cannot import name 'xray'"
 
-**Cause:** Wrong import path
+**Cause:** Outdated ConnectOnion installation or importing from a subpackage instead of top-level `connectonion`
 
 **Solution:**
+```bash
+pip install --upgrade connectonion
+```
 ```python
-# ✗ Wrong
-from connectonion import xray
-
-# ✓ Correct
-from connectonion.decorators import xray
+# ✓ Correct top-level import
+from connectonion import Agent, xray
 ```
 
 ### "No module named 'openai'"
@@ -538,7 +538,7 @@ def my_tool():
     pass
 
 # ✓ Will pause
-from connectonion.decorators import xray
+from connectonion import xray
 
 @xray
 def my_tool():

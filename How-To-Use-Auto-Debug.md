@@ -4,7 +4,7 @@
 
 **Keywords:** debug ai agent python, interactive debugging python, llm debugging tools, python agent debugger, ai tool execution debug, breakpoint debugging ai
 
-## Feature Status (v0.3.2 - Updated Oct 20, 2025)
+## Interactive Debugging Features
 
 | Feature | Status | Notes |
 |---------|--------|-------|
@@ -13,20 +13,17 @@
 | Stop debugging | ✅ Available | Press `q` to exit |
 | Source code display | ✅ Available | Shows actual function with line numbers |
 | Next action preview | ✅ Available | See what LLM plans next |
-| **Ask AI for help** | 🚧 Nov 2 | Context-aware debugging assistance |
-| **View execution trace** | 🚧 Nov 2 | Full timeline visualization |
-| **Toggle step mode** | 🚧 Nov 2 | Pause at every tool |
-| **Universal commands** | 🚧 Nov 2 | `/menu`, `/continue`, `?` |
-
-**Current version:** v0.3.2 | **Next release:** v0.4.0 (targeting Nov 2, 2025)
+| Ask AI for help | ✅ Available | Context-aware debugging assistance (`a`) |
+| View execution trace | ✅ Available | Full timeline visualization (`v`) |
+| Toggle step mode | ✅ Available | Pause at every tool (`s`) |
+| Universal commands | ✅ Available | `/menu`, `/continue`, `?` |
 
 ## Quick Reference
 
 ### Enable Debugging
 
 ```python
-from connectonion import Agent
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 
 @xray  # Mark tool as breakpoint
 def my_tool(param: str) -> str:
@@ -47,7 +44,7 @@ When execution pauses, the debugger shows:
 - **Progress:** Current iteration (e.g., "Iteration 2/10")
 - **Previous Tools:** What the agent did before this
 
-### Debug Menu Commands (v0.3.2)
+### Debug Menu Commands
 
 When paused at a breakpoint, use **arrow keys** to navigate and **Enter** to select:
 
@@ -56,15 +53,15 @@ When paused at a breakpoint, use **arrow keys** to navigate and **Enter** to sel
 | Continue execution | `c` or `Enter` | ✅ Available | Resume agent execution |
 | Edit variables (Python) | `e` | ✅ Available | Open Python REPL to modify state |
 | Stop debugging | `q` | ✅ Available | Exit debug session |
-| **Ask AI for help** | `a` | 🚧 Nov 2 | Get debugging assistance from AI |
-| **View execution trace** | `v` | 🚧 Nov 2 | See full execution history |
-| **Toggle step mode** | `s` | 🚧 Nov 2 | Pause at every tool call |
+| Ask AI for help | `a` | ✅ Available | Get debugging assistance from AI |
+| View execution trace | `v` | ✅ Available | See full execution history |
+| Toggle step mode | `s` | ✅ Available | Pause at every tool call |
 
-**Navigation:** Use ↑/↓ arrow keys to select, then press Enter. Or type the shortcut letter (`c`, `e`, `q`) directly for available features.
+**Navigation:** Use ↑/↓ arrow keys to select, then press Enter. Or type the shortcut letter (`c`, `e`, `q`, `a`, `v`, `s`) directly.
 
-### Universal Commands 🚧
+### Universal Commands
 
-**Coming by Nov 2, 2025** - These commands will work from anywhere in debug mode:
+These commands work from anywhere in debug mode:
 
 | Command | Description |
 |---------|-------------|
@@ -78,8 +75,7 @@ Here's what a full debugging session looks like from start to finish:
 
 ```python
 # research_agent.py
-from connectonion import Agent
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 
 @xray  # We want to debug web searches
 def web_search(query: str) -> str:
@@ -97,7 +93,7 @@ def analyze_content(text: str) -> str:
 # Create agent with debugging enabled
 agent = Agent(
     name="researcher",
-    model="co/gpt-4o-mini",
+    model="co/gemini-3.7-flash",
     tools=[web_search, analyze_content],
     system_prompt="You help with research tasks."
 )
@@ -135,11 +131,12 @@ Previous Tools: [none]
 │ What would you like to do?              │
 ├─────────────────────────────────────────┤
 │ ▸ Continue execution 🚀                 │  ← Use arrow keys or type 'c'
+│   Ask AI for help 🤖                    │  ← Type 'a'
 │   Edit values 🔍                        │  ← Type 'e'
+│   View execution trace 📜               │  ← Type 'v'
+│   Toggle step mode 👣                   │  ← Type 's'
 │   Quit debugging 🚫                     │  ← Type 'q'
 └─────────────────────────────────────────┘
-
-💡 Coming soon (by Nov 2): Ask AI [a], View trace [v], Step mode [s]
 
 > c  ← Type 'c' or press Enter
 
@@ -179,25 +176,25 @@ agent.input("Your task")
 # See tool calls and results, then continue
 ```
 
-### Workflow 2: Debug a Problem 🚧
+### Workflow 2: Debug a Problem
 
 **Use case:** Something's wrong, need to investigate
 
-**Coming by Nov 2** - This workflow will use AI help mode:
+Use AI help mode and Python REPL editing together:
 
 ```python
 agent.auto_debug()
 agent.input("Task that's failing")
 
 # At breakpoint:
-> a  # Ask AI for help (Coming Nov 2)
+> a  # Ask AI for help
 
 ai> Why did this tool get called with the wrong parameter?
 AI: [Explains the issue and suggests fixes]
 
 ai> /menu
 
-> e  # Fix the parameter in Python mode (Available now ✅)
+> e  # Fix the parameter in Python mode
 
 >>> parameter = "correct_value"
 >>> /continue
@@ -221,18 +218,18 @@ agent.input("Your task")
 # Agent continues with your modified result
 ```
 
-### Workflow 4: Step Through Everything 🚧
+### Workflow 4: Step Through Everything
 
 **Use case:** Debug complex multi-step workflow
 
-**Coming by Nov 2** - This workflow will use step mode:
+Use step mode to pause at every tool call:
 
 ```python
 agent.auto_debug()
 agent.input("Complex multi-step task")
 
 # At first breakpoint:
-> s  # Enable step mode (Coming Nov 2)
+> s  # Enable step mode
 
 # Will pause at EVERY tool call
 # Step through each one with 'c'
@@ -290,9 +287,9 @@ Preview temporarily unavailable (network issue, etc.). Not critical - just conti
 - Discover when tools should be combined vs. separate
 - Identify opportunities to improve system prompts
 
-## AI Help Mode Examples 🚧
+## AI Help Mode Examples
 
-**Coming by Nov 2, 2025** - These examples show how AI help mode will work:
+These examples show how AI help mode (`a`) works at breakpoints:
 
 ### Ask Why Something Happened
 
@@ -441,9 +438,9 @@ def problematic_tool():
     pass
 ```
 
-## Step Mode Use Cases 🚧
+## Step Mode Use Cases
 
-**Coming by Nov 2, 2025** - These use cases show when step mode will be useful:
+These use cases show when step mode (`s`) is useful:
 
 ### When to Use Step Mode
 
@@ -487,7 +484,7 @@ agent.input("Search for Python, analyze the results, and write a summary")
 **Solutions:**
 ```python
 # ✓ Make sure @xray is applied
-from connectonion.decorators import xray
+from connectonion import xray
 
 @xray  # This is required!
 def my_tool():
@@ -521,9 +518,9 @@ def my_tool():
 >>> result  # This is what you modify
 ```
 
-### Issue: AI Help Not Useful 🚧
+### Issue: AI Help Not Useful
 
-**Coming by Nov 2** - AI help mode troubleshooting tips:
+AI help mode troubleshooting tips:
 
 **Problem:** AI gives generic responses
 
@@ -587,15 +584,12 @@ def critical_operation():
 ### Tip 1: Use Shortcuts
 
 ```
-# Available now (v0.3.2):
-> c  # Continue ✅
-> e  # Python edit ✅
-> q  # Quit ✅
-
-# Coming by Nov 2:
-> a  # AI help 🚧
-> v  # View trace 🚧
-> s  # Step mode 🚧
+> c  # Continue
+> e  # Python edit
+> q  # Quit
+> a  # AI help
+> v  # View trace
+> s  # Step mode
 ```
 
 ### Tip 2: Combine with Print Debugging
@@ -634,28 +628,23 @@ def my_tool(param):
 ## Next Steps
 
 - **Learn Agents:** [How AI Agents Work](Tutorials-Agent-Core-Concepts) - Complete tutorial on AI agents
-- **Fix Issues:** [Debug Agent Errors](Debug-Agent-Errors) - Troubleshooting guide
+- **Fix Issues:** [Debug Agent Errors](How-To-Debug-Agent-Errors) - Troubleshooting guide
 - **Examples:** [Email Agent with Debugging](Examples-Email-Agent-Example) - Real-world example
 
 ## Summary
 
-**Available now (v0.3.2):**
+**Interactive debugging capabilities:**
 - ✅ Add `@xray` to tools you want to debug
 - ✅ Call `agent.auto_debug()` to enable
 - ✅ Press `c` or Enter to continue (most common)
 - ✅ Use `e` to modify variables and test scenarios
 - ✅ Use `q` to exit when done
-- ✅ View next LLM action preview
-- ✅ See source code with line numbers
-
-**Coming by Nov 2, 2025:**
-- 🚧 Use `a` for AI help when confused
-- 🚧 Use `v` to view execution trace
-- 🚧 Use `s` for step-by-step debugging
-- 🚧 Universal commands (`/menu`, `/continue`, `?`)
+- ✅ View next LLM action preview and source code with line numbers
+- ✅ Use `a` for AI help, `v` to view execution trace, and `s` for step-by-step debugging
+- ✅ Universal commands (`/menu`, `/continue`, `?`)
 
 **Most important:** You don't need to learn everything - just start with `c` to continue, and use `e` to edit variables when needed!
 
 ---
 
-**Related:** [Debug Agent Errors](Debug-Agent-Errors) | [Deploy to Production](Deploy-To-Production)
+**Related:** [Debug Agent Errors](How-To-Debug-Agent-Errors) | [Deploy to Production](How-To-Deploy-To-Production)

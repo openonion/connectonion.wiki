@@ -12,7 +12,7 @@ Learn how to create powerful custom tools for your AI agents. This tutorial cove
 
 **Time**: 15 minutes
 **Level**: Intermediate
-**Prerequisites**: [Building Your First Agent](Building-Your-First-Agent)
+**Prerequisites**: [Building Your First Agent](Tutorials-Building-Your-First-Agent)
 
 ## The Basics: Functions as Tools
 
@@ -572,7 +572,7 @@ def scrape_webpage(url: str) -> str:
 - [Web Scraping Agent](Examples-Web-Scraping-Agent) - Advanced tool patterns
 
 **Debug Your Tools:**
-- [Interactive Debugging Guide](Interactive-Debugging-Guide) - Test tools with `auto_debug()`
+- [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide) - Test tools with `auto_debug()`
 - [Debug Agent Errors](How-To-Debug-Agent-Errors) - Fix common issues
 
 **Deploy:**
@@ -597,4 +597,4 @@ def scrape_webpage(url: str) -> str:
 
 ---
 
-**Next Tutorial:** [Interactive Debugging Guide](Interactive-Debugging-Guide)
+**Next Tutorial:** [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide)

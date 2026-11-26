@@ -1,22 +1,25 @@
-# ConnectOnion Wiki - Python AI Agent Framework
+# ConnectOnion Wiki - Agent CLI Harness & Python AI Agent Framework
 
-**Build powerful AI agents in Python with minimal code**
+**The agent CLI harness. CLI is all you need — plus a lightweight Python SDK for custom AI agents.**
 
-ConnectOnion is a lightweight Python framework for creating AI agents that can use tools, make decisions, and interact with the world. This wiki provides tutorials, examples, and guides to help you build amazing AI-powered applications.
+ConnectOnion (`pip install connectonion`, CLI command `co`, Apache-2.0, Python 3.11+) is an open-source Agent CLI harness and Python AI agent framework. One `co` command line connects Claude Code, Codex, Cursor, or your own Python agent to Gmail, Outlook, Google Calendar, a persistent logged-in Chrome browser (`co browser`), chat apps, files, and local cross-session Markdown memory (`co rem`) — with zero MCP schema bloat.
 
 ## 🚀 Quick Links
 
 ### Getting Started
-- **[Quick Start Guide](Quick-Start)** - Build your first agent in 5 minutes
-- **[Agent Core Concepts](Tutorials-Agent-Core-Concepts)** ⭐ NEW - How AI agents really work (complete tutorial)
+- **[Quick Start Guide](Quick-Start)** - Install `co` and run your first agent in 2 minutes
+- **[CLI Reference](CLI-Reference)** - Complete `co` CLI command guide (`co browser`, `co outlook`, `co init`, `co auth`)
+- **[Agent Core Concepts](Tutorials-Agent-Core-Concepts)** - How AI agents really work (complete tutorial)
 - **[Building Your First Agent](Tutorials-Building-Your-First-Agent)** - Complete step-by-step tutorial
 - **[Creating Custom Tools](Tutorials-Creating-Custom-Tools)** - Add capabilities to your agents
 
 ### Features & Guides
-- **[Use Managed Keys](How-To-Use-Managed-Keys)** ⭐ NEW - Use any AI model without API keys (`co auth`)
+- **[Use Plugins](How-To-Use-Plugins)** - Reusable capabilities (`re_act`, `eval`, `image_result_formatter`, `auto_compact`)
+- **[Use Managed Keys](How-To-Use-Managed-Keys)** - Use AI models with `$5` starter credit (`co auth`, default `co/gemini-3.7-flash`)
 - **[Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide)** - Debug agents with `agent.auto_debug()`
 - **[How to Use Auto-Debug](How-To-Use-Auto-Debug)** - Feature guide and examples
 - **[Debug Agent Errors](How-To-Debug-Agent-Errors)** - Troubleshooting common issues
+- **[Deploy to Production](How-To-Deploy-To-Production)** - Production deployment best practices
 
 ### Examples
 - **[Email Agent Example](Examples-Email-Agent-Example)** - Search and send emails with AI
@@ -75,7 +78,7 @@ Most frameworks give you a way to call LLMs. ConnectOnion gives you everything a
 
 **Built-in Approval System** — Dangerous operations automatically trigger approval. Plugin-based: turn it off, customize it, or replace it.
 
-**Skills System** — Reusable workflows with automatic permission scoping. Auto-discovers Claude Code skills from `.claude/skills/` — no conversion needed.
+**Skills System & CLI Harness** — Connect Claude Code, Codex, and Cursor with `co skills link`, audit CLI help legibility with `co audit`, drive a persistent logged-in Chrome browser with `co browser`, manage mail with `co gmail` / `co outlook`, and maintain local source-linked Markdown memory across sessions with `co rem`. Auto-discovers `.claude/skills/` with zero conversion needed.
 
 **Claude Code-Equivalent Plugins** — `auto_compact` (context compression), `subagents` (sub-agent spawning), `ulw` (autonomous work mode), `tool_approval` (web approval UI) — these mirror Claude Code's internal capabilities, open to any agent.
 
@@ -115,7 +118,7 @@ Most frameworks give you a way to call LLMs. ConnectOnion gives you everything a
 ## 📝 Contributing
 
 Found an error? Want to add a tutorial?
-- Edit pages on [GitHub](https://github.com/openonion/connectonion/tree/main/wiki)
+- View and browse pages on the [GitHub Wiki](https://github.com/openonion/connectonion/wiki)
 - Open an [issue](https://github.com/openonion/connectonion/issues)
 - Join the discussion on [Discord](https://discord.gg/4xfD9k8AUF)
 

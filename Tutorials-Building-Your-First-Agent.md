@@ -14,7 +14,7 @@ By the end of this tutorial, you'll know how to:
 
 **Time**: 15-20 minutes
 **Level**: Beginner
-**Prerequisites**: Python 3.9+, basic Python knowledge
+**Prerequisites**: Python 3.11+, basic Python knowledge
 
 ## Project Overview
 
@@ -26,15 +26,21 @@ We'll build a "Research Assistant" agent that can:
 
 ## Step 1: Installation and Setup
 
-### Install Connect Onion
+### Install ConnectOnion
 
 ```bash
 pip install connectonion
 ```
 
-### Set Up Your API Key
+### Authenticate or Set Up Your API Key
 
-Create a `.env` file in your project directory:
+Run `co auth` (or `co init`) to activate ConnectOnion's managed keys with **$5 free starter credit** (uses default model `co/gemini-3.7-flash` — no provider API key needed!):
+
+```bash
+co auth
+```
+
+Or, if you prefer using your own provider key, create a `.env` file in your project directory:
 
 ```env
 # .env
@@ -203,45 +209,41 @@ Each `agent.input()` remembers previous context, so the agent knows "the populat
 
 ## Step 6: Use Different Models
 
-ConnectOnion supports multiple LLM providers:
+ConnectOnion uses `co/gemini-3.7-flash` by default and supports multiple LLM providers:
 
-### OpenAI Models
+### Managed Keys & OpenAI Models
 
 ```python
-# Default (gpt-4o-mini)
+# Default (co/gemini-3.7-flash)
 agent = Agent("assistant", tools=[search])
 
-# GPT-4
+# OpenAI GPT-4o (own key or co/gpt-4o)
 agent = Agent(
     "assistant",
     tools=[search],
-    model="gpt-4o"
+    model="co/gpt-4o"
 )
 ```
 
 ### Anthropic Claude
 
 ```python
-# Set up Anthropic key in .env
-# ANTHROPIC_API_KEY=sk-ant-...
-
+# Using managed keys (or set ANTHROPIC_API_KEY in .env)
 agent = Agent(
     "assistant",
     tools=[search],
-    model="claude-3-5-sonnet-20241022"
+    model="co/claude-sonnet-4"
 )
 ```
 
 ### Google Gemini
 
 ```python
-# Set up Google key in .env
-# GOOGLE_API_KEY=...
-
+# Using managed keys (or set GEMINI_API_KEY in .env)
 agent = Agent(
     "assistant",
     tools=[search],
-    model="gemini-2.0-flash-exp"
+    model="co/gemini-2.5-pro"
 )
 ```
 
@@ -316,7 +318,7 @@ What do you want to do?
 >
 ```
 
-Learn more: [Interactive Debugging Guide](Interactive-Debugging-Guide)
+Learn more: [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide)
 
 ## Complete Example
 
@@ -402,7 +404,7 @@ agent = Agent(
     - Be friendly and professional
 
     Always verify information before presenting it.""",
-    model="gpt-4o-mini"  # Fast and cost-effective
+    model="co/gemini-3.7-flash"  # Default — fast and cost-effective
 )
 
 # Example usage
@@ -419,11 +421,11 @@ if __name__ == "__main__":
 ## Next Steps
 
 **Master Debugging:**
-- [Interactive Debugging Guide](Interactive-Debugging-Guide) - Learn `auto_debug()`
+- [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide) - Learn `auto_debug()`
 - [Debug Agent Errors](How-To-Debug-Agent-Errors) - Troubleshoot issues
 
 **Build More:**
-- [Creating Custom Tools](Creating-Custom-Tools) - Advanced tool patterns
+- [Creating Custom Tools](Tutorials-Creating-Custom-Tools) - Advanced tool patterns
 - [Email Agent Example](Examples-Email-Agent-Example) - Real-world example
 - [Web Scraping Agent](Examples-Web-Scraping-Agent) - Data extraction
 
@@ -478,7 +480,7 @@ agent.input("Search for 'x'")  # Too short - agent sees error
 **Issue: Agent gives wrong answers**
 - ✓ Improve system prompt with examples
 - ✓ Make tool return more detailed information
-- ✓ Try a better model (gpt-4 vs gpt-3.5)
+- ✓ Try a stronger reasoning model (e.g., `co/gpt-4o` or `co/claude-sonnet-4`)
 
 More help: [Troubleshooting Guide](Troubleshooting)
 
@@ -490,4 +492,4 @@ More help: [Troubleshooting Guide](Troubleshooting)
 
 ---
 
-**Next Tutorial:** [Interactive Debugging Guide](Interactive-Debugging-Guide) - Learn to debug agents with `auto_debug()`
+**Next Tutorial:** [Interactive Debugging Guide](Tutorials-Interactive-Debugging-Guide) - Learn to debug agents with `auto_debug()`

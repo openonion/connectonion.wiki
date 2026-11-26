@@ -69,13 +69,13 @@ agent.input("What is 42 * 17?")
 INPUT: What is 42 * 17?
 
   Iteration 1/10
-  → LLM Request (o4-mini)
+  → LLM Request (co/gemini-3.7-flash)
   ← LLM Response (234ms): 1 tool call
   → Tool: calculate({"expression": "42 * 17"})
   ← Result (1ms): 714
 
   Iteration 2/10
-  → LLM Request (o4-mini)
+  → LLM Request (co/gemini-3.7-flash)
   ← LLM Response (189ms)
 
 ✓ Complete (0.4s)
@@ -290,31 +290,31 @@ Different models have different strengths and costs. ConnectOnion supports multi
 
 ```python
 # Default - fast and cost-effective for most tasks
-agent = Agent("bot", model="co/gpt-4o-mini", tools=[...])
+agent = Agent("bot", model="co/gemini-3.7-flash", tools=[...])
 
-# More powerful for complex reasoning
+# OpenAI GPT-4o for general reasoning
 agent = Agent("researcher", model="co/gpt-4o", tools=[...])
 
-# OpenAI's o1 for difficult problems (slower, more expensive)
-agent = Agent("specialist", model="co/o1-preview", tools=[...])
+# OpenAI o1 for difficult reasoning problems (slower, more expensive)
+agent = Agent("specialist", model="co/o1", tools=[...])
 
-# Anthropic Claude for long contexts
-agent = Agent("analyzer", model="co/claude-3-5-sonnet-20241022", tools=[...])
+# Anthropic Claude Sonnet 4 for coding & long contexts
+agent = Agent("analyzer", model="co/claude-sonnet-4", tools=[...])
 
-# Google Gemini for multimodal tasks
-agent = Agent("vision_bot", model="co/gemini-1.5-pro", tools=[...])
+# Google Gemini 2.5 Pro for long multimodal contexts
+agent = Agent("vision_bot", model="co/gemini-2.5-pro", tools=[...])
 ```
 
 **Model selection guide:**
 
 | Use Case | Recommended Model | Why |
 |----------|-------------------|-----|
-| Development/testing | `co/gpt-4o-mini` | Cheap, fast, good enough |
-| Production (standard) | `co/gpt-4o-mini` | Best cost/performance ratio |
-| Complex reasoning | `co/gpt-4o` | Better at multi-step logic |
-| Difficult problems | `co/o1-preview` | Advanced reasoning (slower) |
-| Long documents | `co/claude-3-5-sonnet` | 200K context window |
-| Image/video processing | `co/gemini-1.5-pro` | Native multimodal support |
+| Development/testing | `co/gemini-3.7-flash` | Default — fast, capable, cost-effective |
+| Production (standard) | `co/gemini-3.7-flash` | Best cost/performance ratio |
+| Complex reasoning | `co/gpt-4o` | Strong multi-step logic |
+| Difficult problems | `co/o1` | Advanced reasoning (slower) |
+| Long documents & coding | `co/claude-sonnet-4` | 200K context window |
+| Image/video processing | `co/gemini-2.5-pro` | Native multimodal support |
 
 **Pro tip:** All models prefixed with `co/` use ConnectOnion's managed keys - no need to manage your own API keys!
 
@@ -498,7 +498,7 @@ Ever wonder how tools know what the user asked?
 You can access the full agent context inside tools using the `@xray` decorator:
 
 ```python
-from connectonion.decorators import xray
+from connectonion import Agent, xray
 
 @xray
 def search(query: str) -> str:
@@ -602,7 +602,7 @@ def test_agent_multi_step_logic():
 - Use specific assertions (not just "no errors")
 - Mock external APIs and databases
 - Test error handling paths
-- Use cheaper models for tests (`co/gpt-4o-mini`)
+- Use cheaper models for tests (`co/gemini-3.7-flash`)
 
 **❌ Don't:**
 - Test exact LLM responses (they vary)
@@ -617,7 +617,7 @@ def test_agent_multi_step_logic():
 Now that you understand how agents work, explore more:
 
 **Core Skills:**
-- [Creating Custom Tools](Creating-Custom-Tools) - Build powerful, reusable tools
+- [Creating Custom Tools](Tutorials-Creating-Custom-Tools) - Build powerful, reusable tools
 - [How-To-Use-Auto-Debug](How-To-Use-Auto-Debug) - Quick reference for interactive debugging
 - [Debug Agent Errors](How-To-Debug-Agent-Errors) - Fix common problems
 
@@ -629,7 +629,7 @@ Now that you understand how agents work, explore more:
 - [Deploy to Production](How-To-Deploy-To-Production) - Best practices for production agents
 
 **Reference:**
-- [Official Agent Documentation](https://docs.connectonion.com/concepts/agent) - Complete API reference
+- [Official Agent Documentation](https://docs.connectonion.com/agent) - Complete API reference
 
 ---
 
@@ -639,7 +639,7 @@ Now that you understand how agents work, explore more:
 2. **Tools are functions** - Any Python function with a docstring works
 3. **Agents decide** - You don't program the logic, the LLM figures it out
 4. **Iteration loop** - Agents call tools multiple times until the task is done
-5. **Choose your model** - `co/gpt-4o-mini` for most tasks, upgrade when needed
+5. **Choose your model** - `co/gemini-3.7-flash` (default) for most tasks, upgrade when needed
 6. **Test thoroughly** - Test tools independently, then test agent outcomes
 7. **Error handling** - Tools should handle errors gracefully and return descriptive messages
 
@@ -657,7 +657,7 @@ A: Not yet, but it's on the roadmap! For now, tools run synchronously.
 A: Don't add it to the `tools` list! Only include tools the agent should access.
 
 **Q: How much does running an agent cost?**
-A: Cost = LLM API calls. Each iteration is one API call. Simple tasks (3-5 iterations) cost pennies. Use cheaper models like `co/gpt-4o-mini` for development.
+A: Cost = LLM API calls. Each iteration is one API call. Simple tasks (3-5 iterations) cost pennies. Use fast, cost-effective models like `co/gemini-3.7-flash` for development.
 
 **Q: Can tools call other tools?**
 A: Tools run independently. If you need tool chaining, let the agent do it across iterations, or create a composite tool that calls multiple functions internally.
@@ -666,7 +666,7 @@ A: Tools run independently. If you need tool chaining, let the agent do it acros
 A: `Agent` is for multi-step tasks with tools. `llm_do` is for single LLM calls without tools. Use `Agent` when you need the agent to take actions.
 
 **Q: Do I need to manage API keys?**
-A: No! Use models prefixed with `co/` (like `co/gpt-4o-mini`) to use ConnectOnion's managed keys. Just run `co auth` once and you're done.
+A: No! Models prefixed with `co/` (including default `co/gemini-3.7-flash`) use ConnectOnion's managed keys ($5 starter credit). Just run `co auth` once and you're done.
 
 **Q: Can agents remember previous conversations?**
 A: Yes! Each call to `agent.input()` continues the conversation. The agent remembers all previous messages and tool calls. Call `agent.reset_conversation()` to start fresh.
@@ -676,7 +676,7 @@ A: Use `agent.auto_debug()` to enable interactive debugging with breakpoints, Py
 
 ---
 
-**Ready to build complex agents?** → Continue to [Creating Custom Tools](Creating-Custom-Tools)
+**Ready to build complex agents?** → Continue to [Creating Custom Tools](Tutorials-Creating-Custom-Tools)
 
 ---
 

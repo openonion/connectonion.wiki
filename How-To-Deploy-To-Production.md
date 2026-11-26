@@ -111,7 +111,7 @@ agent.input(task)
 
 ```python
 # Development version
-from connectonion.decorators import xray
+from connectonion import xray
 
 @xray  # Remove for production
 def process_payment(amount: float):
@@ -467,7 +467,7 @@ def handle_request(user_id: str, task: str):
 
 ```dockerfile
 # Dockerfile
-FROM python:3.9-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -539,7 +539,7 @@ def lambda_handler(event, context):
 web: gunicorn app:app
 
 # runtime.txt
-python-3.9.16
+python-3.12.7
 ```
 
 ```bash
@@ -643,9 +643,9 @@ except Exception as e:
 - **Documentation:** Document agent behavior and limitations
 
 **Related Guides:**
-- [Debug Agent Errors](Debug-Agent-Errors) - Fix production issues
+- [Debug Agent Errors](How-To-Debug-Agent-Errors) - Fix production issues
 - [Creating Custom Tools](Tutorials-Creating-Custom-Tools) - Production-ready tools
-- [Use Auto-Debug](Use-Auto-Debug) - Debug in development
+- [Use Auto-Debug](How-To-Use-Auto-Debug) - Debug in development
 
 ---
 
